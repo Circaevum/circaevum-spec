@@ -4,6 +4,8 @@
 
 Circaevum stores event data and user configuration in Nakama storage. This document defines the storage schema used by both Web and Unity implementations.
 
+**See also:** [Calendars & Sharing](./calendars-storage-schema.md) — shared calendars, subscriptions, invites, and RPCs for yin-portal and GL layers.
+
 ## Connection Details
 
 **From Unity NakamaClient.cs:**
@@ -117,6 +119,14 @@ Stores user profile and configuration.
 }
 ```
 
+**Yin-portal** uses the same `layers` collection with **per-key** objects (not the array above):
+
+| Key | Purpose |
+|-----|---------|
+| `list` | `{ "layerNames": string[] }` — extra empty layer names |
+| `enabled` | `{ "enabled": { [layerName]: boolean } }` — viewer visibility |
+| `calendars` | `{ "groups": [{ "id", "name", "layerNames": string[] }] }` — UI calendar panels; each group lists which layer names sit in that panel (drag-and-drop order). Synced when layout changes. |
+
 **Permissions:**
 - Read: Owner (1)
 - Write: Owner (1)
@@ -140,6 +150,28 @@ Stores device linkage information (Unity-specific).
 **Permissions:**
 - Read: Owner (1)
 - Write: Owner (1)
+
+### `zhong_session_analytics` (Zhong)
+
+Stores per-project session analytics (prompts, token counts) so the public Zhong dashboard can show them when local session data is missing.
+
+**Key format:** `{projectCode}` — e.g. `26Q1W01`
+
+**Value format:**
+```json
+{
+  "projectCode": "26Q1W01",
+  "totalTokens": 15000,
+  "totalPrompts": 42,
+  "sessionCount": 3,
+  "lastUpdated": "2026-02-11T12:00:00.000Z",
+  "sessions": [
+    { "id": "...", "totalTokens": 5000, "startTime": "...", "endTime": "...", "description": "..." }
+  ]
+}
+```
+
+**Permissions:** Owner read (1), Owner write (1). Pushed when running Zhong locally after syncing from `~/.cursor/sessions.json`; loaded in SessionStats when opening public Zhong with no local data.
 
 ### `users`
 
