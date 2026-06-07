@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "stem": {
+    "id": "integration_stem",
+    "name": "Integration stem",
+    "description": "Nakama spine + integration_ingest RPC. OAuth adapters and webhooks stack here.",
+    "rpc": "integration_ingest",
+    "cirPath": "yang/spec/nakama/modules/integration_ingest.lua"
+  },
+  "integrations": [
+    {
+      "id": "garmin",
+      "name": "Garmin Connect",
+      "status": "active",
+      "stackOrder": 1,
+      "domain": "biological",
+      "modes": ["oauth", "webhook"],
+      "circaevumSource": "garmin",
+      "collections": ["garmin_daily", "garmin_sleep"],
+      "legacyRpc": "garmin_ingest",
+      "adapter": {
+        "cirPath": "yin/rest/garmin-ingest",
+        "port": 5176,
+        "healthPath": "/healthz"
+      },
+      "portal": {
+        "envVar": "VITE_GARMIN_INGEST_URL",
+        "clientModule": "garmin.js",
+        "connectLabel": "Connect Garmin"
+      },
+      "operator": {
+        "route": "/garmin.html",
+        "deployScript": "deploy.sh"
+      },
+      "legal": {
+        "attribution": "Powered by Garmin Connect™",
+        "doc": "internal/legal/GARMIN_DEVELOPER_PROGRAM_AGREEMENT.md",
+        "requiresAttributionInUi": true
+      },
+      "secrets": {
+        "adapterEnv": ["GARMIN_INGEST_SECRET", "GARMIN_CONSUMER_KEY", "GARMIN_CONSUMER_SECRET"],
+        "nakamaEnv": ["GARMIN_INGEST_SECRET"]
+      }
+    },
+    {
+      "id": "google_calendar",
+      "name": "Google Calendar",
+      "status": "active",
+      "stackOrder": 2,
+      "domain": "digital",
+      "modes": ["oauth", "pull"],
+      "circaevumSource": "google",
+      "collections": ["tokens", "events"],
+      "legacyRpc": "google_calendar_ingest",
+      "adapter": {
+        "cirPath": "yin/rest/google-calendar-sync",
+        "port": 5178,
+        "healthPath": "/healthz"
+      },
+      "portal": {
+        "envVar": "VITE_GOOGLE_SYNC_URL",
+        "clientModule": "google.js",
+        "connectLabel": "Connect Google Calendar"
+      },
+      "operator": {
+        "route": "/google.html",
+        "deployScript": "deploy.sh"
+      },
+      "legal": {
+        "attribution": "Google Calendar data via Google API Services",
+        "doc": "internal/legal/PRIVACY_POLICY.md",
+        "requiresAttributionInUi": false
+      },
+      "secrets": {
+        "adapterEnv": ["GOOGLE_SYNC_SECRET", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"],
+        "nakamaEnv": ["INTEGRATION_INGEST_SECRET", "GOOGLE_SYNC_SECRET"]
+      }
+    },
+    {
+      "id": "apple_calendar",
+      "name": "Apple Calendar",
+      "status": "planned",
+      "stackOrder": 3,
+      "domain": "digital",
+      "modes": ["ics", "caldav"],
+      "circaevumSource": "apple",
+      "collections": ["events"],
+      "adapter": {
+        "cirPath": "yin/rest/_template/leaf",
+        "port": null
+      },
+      "portal": {
+        "envVar": "VITE_APPLE_SYNC_URL",
+        "connectLabel": "Subscribe Apple Calendar"
+      },
+      "legal": {
+        "attribution": "Apple Calendar via CalDAV or ICS subscribe",
+        "requiresAttributionInUi": false
+      }
+    },
+    {
+      "id": "strava",
+      "name": "Strava",
+      "status": "planned",
+      "stackOrder": 4,
+      "domain": "biological",
+      "modes": ["oauth", "pull"],
+      "circaevumSource": "strava",
+      "collections": ["events"],
+      "legal": {
+        "attribution": "Powered by Strava",
+        "requiresAttributionInUi": true
+      }
+    },
+    {
+      "id": "luma",
+      "name": "Luma",
+      "status": "planned",
+      "stackOrder": 5,
+      "domain": "digital",
+      "modes": ["oauth", "pull"],
+      "circaevumSource": "luma",
+      "collections": ["events"],
+      "legal": {
+        "attribution": "Events from Luma",
+        "requiresAttributionInUi": false
+      }
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "status": "planned",
+      "stackOrder": 6,
+      "domain": "digital",
+      "modes": ["oauth", "pull"],
+      "circaevumSource": "github",
+      "collections": ["events"],
+      "legal": {
+        "attribution": "GitHub activity metadata",
+        "requiresAttributionInUi": false
+      }
+    },
+    {
+      "id": "victron",
+      "name": "Victron VRM",
+      "status": "planned",
+      "stackOrder": 7,
+      "domain": "digital",
+      "modes": ["api_key", "poll"],
+      "circaevumSource": "victron",
+      "collections": ["events"],
+      "legal": {
+        "attribution": "Energy data via Victron VRM",
+        "requiresAttributionInUi": false
+      }
+    }
+  ]
+}

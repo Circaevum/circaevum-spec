@@ -1,0 +1,40 @@
+--[[
+  Nakama runtime init (copy to droplet as data/modules/init.lua or merge into existing init.lua).
+  Loads Circaevum Lua modules.
+]]
+
+local nk = require("nakama")
+
+require("calendars")
+require("garmin_ingest")
+require("google_calendar_ingest")
+require("integration_ingest")
+require("ops_metrics")
+
+-- Optional: HTTP ping ops-notify on every new email account (catches Unity/Zhong too).
+-- Set OPS_NOTIFY_URL and OPS_NOTIFY_INGEST_TOKEN on the Nakama host.
+--[[
+local function after_authenticate_email(ctx, payload)
+  if not payload or not payload.created then
+    return payload
+  end
+  local base = os.getenv("OPS_NOTIFY_URL") or ""
+  local token = os.getenv("OPS_NOTIFY_INGEST_TOKEN") or ""
+  if base == "" or token == "" or not nk.http_request then
+    return payload
+  end
+  local body = nk.json_encode({
+    userId = ctx.user_id,
+    source = "nakama-hook",
+    createdAt = os.date("!%Y-%m-%dT%H:%M:%SZ"),
+  })
+  local url = base:gsub("/$", "") .. "/hooks/user-created"
+  pcall(nk.http_request, url, "POST", {
+    ["Content-Type"] = "application/json",
+    ["Authorization"] = "Bearer " .. token,
+  }, body)
+  return payload
+end
+
+nk.register_req_after_authenticate_email(after_authenticate_email)
+]]
