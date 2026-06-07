@@ -115,11 +115,21 @@ Ensure `calendars.lua` does not call `M.register(nk)` at the end if you use this
 
 **File:** `google_calendar_ingest.lua`
 
-- **RPC:** `google_calendar_ingest` (server-only via `http_key`; checks `GOOGLE_SYNC_SECRET` env on Nakama host).
-- Allows writes to **`tokens`** and **`events`** for the Yin **`yin/rest/google-calendar-sync`** service (OAuth link + Calendar API pull).
-- **Deploy:** copy `google_calendar_ingest.lua` to `/root/modules/`, add `require("google_calendar_ingest")` to `init.lua`, set `GOOGLE_SYNC_SECRET`, restart Nakama.
+- **RPC:** `google_calendar_ingest` (legacy; prefer `integration_ingest` for new adapters).
+- See `yin/rest/google-calendar-sync/README.md`.
 
-See `yin/rest/google-calendar-sync/README.md`.
+## Integration ingest (unified RPC)
+
+**File:** `integration_ingest.lua`
+
+- **RPC:** `integration_ingest` — one server-only door for all stackable adapter leaves.
+- Payload: `{ secret, integrationId, nakamaUserId, collection, key, value }`.
+- Allowlist per `integrationId` in the Lua module; registry in `yang/spec/integrations/registry.json`.
+- Set `INTEGRATION_INGEST_SECRET` on the Nakama host (falls back to legacy vendor secrets).
+
+**Deploy:** copy `integration_ingest.lua` to `/root/modules/`, add `require("integration_ingest")` to `init.lua`, restart Nakama.
+
+See `yang/spec/integrations/README.md` and `yin/rest/_template/leaf/`.
 
 ## Ops metrics (weekly operator reports)
 

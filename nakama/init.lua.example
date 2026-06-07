@@ -8,6 +8,7 @@ local nk = require("nakama")
 require("calendars")
 require("garmin_ingest")
 require("google_calendar_ingest")
+require("integration_ingest")
 require("ops_metrics")
 
 -- Optional: HTTP ping ops-notify on every new email account (catches Unity/Zhong too).
