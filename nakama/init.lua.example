@@ -10,6 +10,7 @@ require("garmin_ingest")
 require("google_calendar_ingest")
 require("integration_ingest")
 require("ops_metrics")
+require("password_reset") -- needs OPS_RESET_SECRET on the Nakama host (same value as ops-notify)
 
 -- Optional: HTTP ping ops-notify on every new email account (catches Unity/Zhong too).
 -- Set OPS_NOTIFY_URL and OPS_NOTIFY_INGEST_TOKEN on the Nakama host.

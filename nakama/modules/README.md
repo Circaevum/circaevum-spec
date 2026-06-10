@@ -142,3 +142,13 @@ See `yang/spec/integrations/README.md` and `yin/rest/_template/leaf/`.
 **Deploy:** copy `ops_metrics.lua` to `/root/modules/` (same as `calendars.lua`), set `OPS_METRICS_SECRET` in Nakama’s environment, restart Nakama.
 
 See `yin/rest/ops-notify/README.md` and `yang/spec/nakama/init.lua.example` for optional signup HTTP hooks.
+
+## Password reset (server-only)
+
+**File:** `password_reset.lua`
+
+- **RPCs:** `rpc_admin_email_exists`, `rpc_admin_set_password` (both server-only via `http_key`; checks `OPS_RESET_SECRET` env on Nakama host).
+- `rpc_admin_set_password` looks up a user by email and resets their email-login password (re-links the same email, like the portal's change-password).
+- Backs the self-serve email reset in **`yin/rest/ops-notify`**. No client may call these (rejected if `context.user_id` is set).
+
+**Deploy:** copy `password_reset.lua` to `/root/modules/`, add `require("password_reset")` to `init.lua`, set `OPS_RESET_SECRET` in Nakama’s environment (same value as ops-notify's `.env`), restart Nakama.
