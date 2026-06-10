@@ -26,7 +26,8 @@
       "portal": {
         "envVar": "VITE_GARMIN_INGEST_URL",
         "clientModule": "garmin.js",
-        "connectLabel": "Connect Garmin"
+        "connectLabel": "Connect Garmin",
+        "syncLabel": "Sync now"
       },
       "operator": {
         "route": "/garmin.html",
@@ -55,12 +56,14 @@
       "adapter": {
         "cirPath": "yin/rest/google-calendar-sync",
         "port": 5178,
-        "healthPath": "/healthz"
+        "healthPath": "/healthz",
+        "productionUrl": "https://gcal-sync.circaevum.com"
       },
       "portal": {
         "envVar": "VITE_GOOGLE_SYNC_URL",
         "clientModule": "google.js",
-        "connectLabel": "Connect Google Calendar"
+        "connectLabel": "Connect Google Calendar",
+        "syncLabel": "Sync now"
       },
       "operator": {
         "route": "/google.html",
