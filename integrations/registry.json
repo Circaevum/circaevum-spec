@@ -82,23 +82,33 @@
     {
       "id": "apple_calendar",
       "name": "Apple Calendar",
-      "status": "planned",
+      "status": "active",
       "stackOrder": 3,
       "domain": "digital",
       "modes": ["ics", "caldav"],
       "circaevumSource": "apple",
       "collections": ["events"],
       "adapter": {
-        "cirPath": "yin/rest/_template/leaf",
-        "port": null
+        "cirPath": "yin/rest/apple-calendar-sync",
+        "port": 5180,
+        "healthPath": "/healthz"
       },
       "portal": {
         "envVar": "VITE_APPLE_SYNC_URL",
-        "connectLabel": "Subscribe Apple Calendar"
+        "clientModule": "apple.js",
+        "connectLabel": "Subscribe Apple Calendar",
+        "syncLabel": "Sync now"
+      },
+      "operator": {
+        "route": "/apple.html"
       },
       "legal": {
         "attribution": "Apple Calendar via CalDAV or ICS subscribe",
         "requiresAttributionInUi": false
+      },
+      "secrets": {
+        "adapterEnv": ["APPLE_SYNC_SECRET"],
+        "nakamaEnv": ["INTEGRATION_INGEST_SECRET", "APPLE_SYNC_SECRET"]
       }
     },
     {
@@ -154,6 +164,21 @@
       "collections": ["events"],
       "legal": {
         "attribution": "Energy data via Victron VRM",
+        "requiresAttributionInUi": false
+      }
+    },
+    {
+      "id": "google_timeline",
+      "name": "Google Timeline",
+      "status": "planned",
+      "stackOrder": 8,
+      "domain": "biological",
+      "modes": ["takeout", "api"],
+      "circaevumSource": "google",
+      "collections": ["events"],
+      "legal": {
+        "attribution": "Location history via Google Maps Timeline",
+        "doc": "internal/legal/PRIVACY_POLICY.md",
         "requiresAttributionInUi": false
       }
     }
