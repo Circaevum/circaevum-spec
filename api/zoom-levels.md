@@ -70,6 +70,20 @@ Circaevum supports multiple zoom levels for different time scales. Unity uses Z0
 - **Level 7 (Week)**: 7-day week view
 - **Level 9 (Clock)**: Hourly view (extends Z2)
 
+### Camera mid focus (Web)
+
+Along Sun→Earth, **mid** focus targets the time-marker band for the active zoom (`getFocusMidRadialFrac` in `main.js`):
+
+| Level | Name | Mid focus band |
+|-------|------|----------------|
+| 4 | Quarter | Month markers |
+| 5 | Month | Week markers |
+| 6 | Lunar | Month markers |
+| 7 | Week | Day markers |
+| 8–9 / 0 | Day / Clock / Landing | Day number ↔ day-name mid |
+
+Week/day zooms cycle Earth ↔ mid only (Sun focus disabled).
+
 ## Algorithm Sharing
 
 ### Shared Algorithms
